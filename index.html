@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NeuroNest — Cognitive Companion Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <main class="device-frame" aria-label="NeuroNest mobile prototype">
+      <!-- Subtle iPhone 14 Pro top chrome (desktop preview aesthetic) -->
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-time">9:41</span>
+        <div class="dynamic-island"></div>
+        <div class="status-indicators">
+          <span class="signal-dots">•••</span>
+          <span class="battery-pill"></span>
+        </div>
+      </div>
+
+      <!-- Screen Container -->
+      <div class="screen-viewport">
+
+        <!-- =========================================================
+             SCREEN 1: ONBOARDING WELCOME
+        ========================================================== -->
+        <section id="screen-welcome" class="screen screen--active" aria-labelledby="welcome-title">
+          <div class="welcome-content">
+            <div class="welcome-top-badge">
+              <span class="mono-label badge-pill">PROTOTYPE · SAMPLE DATA</span>
+            </div>
+
+            <div class="welcome-hero">
+              <div class="rhythm-emblem" aria-hidden="true">
+                <div class="emblem-ring emblem-ring--outer"></div>
+                <div class="emblem-ring emblem-ring--mid"></div>
+                <div class="emblem-core">
+                  <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                    <path
+                      d="M4 18C7.5 18 8.5 10 12 10C15.5 10 16.5 26 20 26C23.5 26 24.5 14 28 14C30.2 14 31 18 32 18"
+                      stroke="#4caf7d"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <span class="mono-label welcome-kicker">COGNITIVE COMPANION</span>
+              <h1 id="welcome-title" class="brand-title">NeuroNest</h1>
+              <p class="brand-tagline">
+                Your brain has a rhythm.<br />Finally, a tool that works with it.
+              </p>
+            </div>
+
+            <div class="welcome-pillars card-surface">
+              <div class="pillar-row">
+                <span class="pillar-dot pillar-dot--focus"></span>
+                <div>
+                  <div class="pillar-title">Track cognitive capacity</div>
+                  <div class="pillar-desc">Spot focus peaks and early afternoon drift.</div>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <span class="pillar-dot pillar-dot--drift"></span>
+                <div>
+                  <div class="pillar-title">Timely micro-interventions</div>
+                  <div class="pillar-desc">2–4 minute resets timed around your calendar.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="welcome-actions">
+              <button id="btn-begin-setup" class="btn btn-primary btn-full" type="button">
+                <span>Begin Setup</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+              <p class="disclaimer-note">
+                Interactive concept prototype using realistic sample data only. No live biometric or calendar connections are made.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 2: PERMISSIONS SETUP
+        ========================================================== -->
+        <section id="screen-permissions" class="screen" aria-labelledby="permissions-title" hidden>
+          <header class="screen-header">
+            <button id="btn-back-welcome" class="icon-btn" type="button" aria-label="Back to Welcome">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <span class="mono-label header-step">STEP 1 OF 1 · SETUP</span>
+            <span class="header-spacer"></span>
+          </header>
+
+          <div class="screen-scroll">
+            <div class="section-intro">
+              <h2 id="permissions-title" class="page-heading">Connect your rhythm signals</h2>
+              <p class="page-subcopy">
+                Choose which simulated sources inform your daily cognitive baseline. Wearable signals are required to generate your rhythm score.
+              </p>
+            </div>
+
+            <div class="permission-list">
+              <!-- Card 1: Wearable -->
+              <article class="card permission-card" data-permission="wearable">
+                <div class="permission-top">
+                  <div class="permission-icon permission-icon--wearable" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="7" y="6" width="10" height="12" rx="2"></rect>
+                      <path d="M9 6V3h6v3"></path>
+                      <path d="M9 18v3h6v-3"></path>
+                      <path d="M10 12h1.5l1-2 1.5 4 1-2H16"></path>
+                    </svg>
+                  </div>
+                  <div class="permission-meta">
+                    <div class="permission-title-row">
+                      <h3 class="card-title">Wearable</h3>
+                      <span class="mono-label tag-required">REQUIRED</span>
+                    </div>
+                    <p class="card-desc">Sample HRV, resting cadence, and sleep recovery trends.</p>
+                  </div>
+                </div>
+                <div class="permission-footer">
+                  <span class="mono-label source-note">Simulated sample stream</span>
+                  <button
+                    type="button"
+                    class="btn btn-connect"
+                    data-connect="wearable"
+                    aria-pressed="false"
+                  >
+                    Connect
+                  </button>
+                </div>
+              </article>
+
+              <!-- Card 2: Calendar -->
+              <article class="card permission-card" data-permission="calendar">
+                <div class="permission-top">
+                  <div class="permission-icon permission-icon--calendar" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                      <path d="M16 2v4"></path>
+                      <path d="M8 2v4"></path>
+                      <path d="M3 10h18"></path>
+                    </svg>
+                  </div>
+                  <div class="permission-meta">
+                    <div class="permission-title-row">
+                      <h3 class="card-title">Calendar</h3>
+                      <span class="mono-label tag-optional">OPTIONAL</span>
+                    </div>
+                    <p class="card-desc">Sample meeting density and deep-work window awareness.</p>
+                  </div>
+                </div>
+                <div class="permission-footer">
+                  <span class="mono-label source-note">Simulated schedule</span>
+                  <button
+                    type="button"
+                    class="btn btn-connect"
+                    data-connect="calendar"
+                    aria-pressed="false"
+                  >
+                    Connect
+                  </button>
+                </div>
+              </article>
+
+              <!-- Card 3: Notifications -->
+              <article class="card permission-card" data-permission="notifications">
+                <div class="permission-top">
+                  <div class="permission-icon permission-icon--notifications" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                    </svg>
+                  </div>
+                  <div class="permission-meta">
+                    <div class="permission-title-row">
+                      <h3 class="card-title">Notifications</h3>
+                      <span class="mono-label tag-optional">OPTIONAL</span>
+                    </div>
+                    <p class="card-desc">Gentle, low-interruption nudges when cognitive drift starts.</p>
+                  </div>
+                </div>
+                <div class="permission-footer">
+                  <span class="mono-label source-note">In-app preview nudges</span>
+                  <button
+                    type="button"
+                    class="btn btn-connect"
+                    data-connect="notifications"
+                    aria-pressed="false"
+                  >
+                    Connect
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="screen-footer-cta">
+            <p id="permissions-helper" class="helper-text">
+              Connect <strong>Wearable</strong> to unlock your dashboard.
+            </p>
+            <button id="btn-continue-dashboard" class="btn btn-primary btn-full" type="button" disabled>
+              Continue
+            </button>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 3: COGNITIVE DASHBOARD
+        ========================================================== -->
+        <section id="screen-dashboard" class="screen" aria-labelledby="dashboard-title" hidden>
+          <header class="screen-header screen-header--dashboard">
+            <div>
+              <span class="mono-label header-date">THU · DEC 3 · 2:42 PM</span>
+              <h2 id="dashboard-title" class="page-heading page-heading--compact">Cognitive Rhythm</h2>
+            </div>
+            <button id="btn-open-setup" class="chip-btn" type="button" title="Adjust simulated permissions">
+              <span class="status-dot-live"></span>
+              <span class="mono-label">SIGNALS</span>
+            </button>
+          </header>
+
+          <div class="screen-scroll screen-scroll--with-nav">
+            <!-- Success Banner (shown after Box Breathing End Session) -->
+            <div id="dashboard-success-banner" class="success-banner" role="status" aria-live="polite" hidden>
+              <div class="success-banner-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+              </div>
+              <div class="success-banner-text">
+                <strong>Session complete.</strong> Box Breathing reset logged to your afternoon rhythm.
+              </div>
+              <button id="btn-dismiss-banner" class="banner-close" type="button" aria-label="Dismiss message">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Cognitive Score Gauge Card -->
+            <article class="card score-card">
+              <div class="score-card-header">
+                <span class="mono-label">COGNITIVE READINESS</span>
+                <span class="state-pill state-pill--drift" id="dashboard-state-pill">DRIFT</span>
+              </div>
+
+              <div class="gauge-layout">
+                <div class="gauge-wrap" role="img" aria-label="Cognitive score 72 out of 100, state DRIFT">
+                  <svg class="gauge-svg" viewBox="0 0 180 140">
+                    <defs>
+                      <linearGradient id="driftGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#4caf7d" />
+                        <stop offset="65%" stop-color="#f5a623" />
+                        <stop offset="100%" stop-color="#f7b94b" />
+                      </linearGradient>
+                    </defs>
+                    <!-- Track arc (220 deg sweep) -->
+                    <path
+                      class="gauge-track"
+                      d="M 28 118 A 68 68 0 1 1 152 118"
+                      fill="none"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                    />
+                    <!-- Progress arc -->
+                    <path
+                      id="gauge-progress-arc"
+                      class="gauge-progress"
+                      d="M 28 118 A 68 68 0 1 1 152 118"
+                      fill="none"
+                      stroke="url(#driftGradient)"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <div class="gauge-center">
+                    <div id="gauge-score-value" class="gauge-number">72</div>
+                    <div class="mono-label gauge-sub">OUT OF 100</div>
+                  </div>
+                </div>
+
+                <div class="score-summary">
+                  <p class="score-headline">Mild afternoon drift detected</p>
+                  <p class="score-copy">
+                    Sustained focus dipped after 90m of continuous screen work. A 4-minute reset can steady you before your 3 PM review.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Daily Rhythm Sparkline Card -->
+            <article class="card sparkline-card">
+              <div class="card-header-row">
+                <div>
+                  <span class="mono-label">TODAY'S RHYTHM</span>
+                  <h3 class="card-title">Energy &amp; Focus Curve</h3>
+                </div>
+                <span class="mono-label sparkline-now">NOW · 72</span>
+              </div>
+
+              <div class="sparkline-container">
+                <svg id="daily-sparkline-svg" class="sparkline-svg" viewBox="0 0 313 96" preserveAspectRatio="none" aria-label="Daily cognitive rhythm sparkline">
+                  <!-- Rendered dynamically in app.js -->
+                </svg>
+                <div class="sparkline-axis mono-label">
+                  <span>8A</span>
+                  <span>10A</span>
+                  <span>12P</span>
+                  <span class="axis-now">2P</span>
+                  <span>4P</span>
+                  <span>6P</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- AI Recommendation Card with 3 Interventions -->
+            <article class="card ai-rec-card">
+              <div class="card-header-row">
+                <div class="ai-badge-row">
+                  <span class="ai-spark" aria-hidden="true">✦</span>
+                  <span class="mono-label">AI RECOMMENDATION</span>
+                </div>
+                <span class="mono-label rec-window">18 MIN WINDOW</span>
+              </div>
+
+              <h3 class="ai-rec-title">Reset before your next high-load sync</h3>
+              <p class="ai-rec-desc">
+                Choose an intervention matched to your current DRIFT state:
+              </p>
+
+              <div class="intervention-list">
+                <!-- Option 1: Box Breathing (Navigates to Screen 4) -->
+                <button id="btn-intervention-breathing" class="intervention-item intervention-item--featured" type="button">
+                  <div class="intervention-left">
+                    <div class="intervention-icon intervention-icon--focus" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="8"></circle>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="intervention-name-row">
+                        <span class="intervention-name">Box Breathing</span>
+                        <span class="mono-label pill-recommended">BEST FIT</span>
+                      </div>
+                      <span class="intervention-meta">4s inhale · 4s hold · 4s exhale</span>
+                    </div>
+                  </div>
+                  <svg class="chevron-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+
+                <!-- Option 2: Micro-Walk -->
+                <button class="intervention-item" type="button" data-quick-intervention="walk">
+                  <div class="intervention-left">
+                    <div class="intervention-icon intervention-icon--drift" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 4v6l3 2"></path>
+                        <circle cx="12" cy="12" r="9"></circle>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="intervention-name-row">
+                        <span class="intervention-name">Gaze &amp; Posture Reset</span>
+                      </div>
+                      <span class="intervention-meta">3 min · Step away from display</span>
+                    </div>
+                  </div>
+                  <span class="mono-label intervention-action-tag" data-tag-for="walk">START</span>
+                </button>
+
+                <!-- Option 3: Audio Wind-Down -->
+                <button class="intervention-item" type="button" data-quick-intervention="focus">
+                  <div class="intervention-left">
+                    <div class="intervention-icon intervention-icon--neutral" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="intervention-name-row">
+                        <span class="intervention-name">Brown Noise Focus Buffer</span>
+                      </div>
+                      <span class="intervention-meta">10 min · Reduce context switching</span>
+                    </div>
+                  </div>
+                  <span class="mono-label intervention-action-tag" data-tag-for="focus">QUEUE</span>
+                </button>
+              </div>
+              <div id="quick-intervention-feedback" class="inline-feedback" hidden></div>
+            </article>
+
+            <!-- Upcoming Calendar Event Card -->
+            <article class="card calendar-card">
+              <div class="card-header-row">
+                <span class="mono-label">UPCOMING CALENDAR</span>
+                <span class="mono-label calendar-countdown">IN 18 MIN</span>
+              </div>
+              <div class="event-row">
+                <div class="event-accent"></div>
+                <div class="event-body">
+                  <h3 class="event-title">Q4 Product Architecture Sync</h3>
+                  <p class="event-time">3:00 – 3:45 PM · 4 participants · Video</p>
+                  <div class="event-tags">
+                    <span class="mono-label event-tag event-tag--load">HIGH COGNITIVE LOAD</span>
+                    <span class="mono-label event-tag">PREP BUFFER RECOMMENDED</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Bottom Navigation -->
+          <nav class="bottom-nav" aria-label="Primary navigation">
+            <button class="nav-tab nav-tab--active" type="button" data-nav="dashboard" aria-current="page">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12h4l3-7 4 14 3-7h4"></path>
+              </svg>
+              <span>Dashboard</span>
+            </button>
+            <button id="nav-to-insights-from-dash" class="nav-tab" type="button" data-nav="insights">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>Insights</span>
+            </button>
+          </nav>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 4: BOX BREATHING INTERVENTION
+        ========================================================== -->
+        <section id="screen-breathing" class="screen screen--breathing" aria-labelledby="breathing-title" hidden>
+          <header class="screen-header">
+            <button id="btn-back-dashboard-breath" class="icon-btn" type="button" aria-label="Back to Dashboard">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <span class="mono-label header-step">GUIDED RESET · 4-4-4</span>
+            <button id="btn-toggle-breath-pause" class="chip-btn" type="button">
+              <span id="breath-pause-label" class="mono-label">PAUSE</span>
+            </button>
+          </header>
+
+          <div class="breathing-stage">
+            <div class="breathing-intro">
+              <h2 id="breathing-title" class="page-heading">Box Breathing</h2>
+              <p class="page-subcopy">Follow the circle to restore calm clarity.</p>
+            </div>
+
+            <!-- Animated Breathing Circle -->
+            <div class="breath-circle-area">
+              <div id="breath-halo" class="breath-halo"></div>
+              <div id="breath-ring" class="breath-ring">
+                <div id="breath-core" class="breath-core">
+                  <span id="breath-phase-label" class="breath-phase">Inhale</span>
+                  <span id="breath-countdown" class="mono-label breath-timer">4s</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phase Indicator & Cycle Progress -->
+            <div class="breath-telemetry card-surface">
+              <div class="phase-pills" aria-label="Breathing phases">
+                <span class="mono-label phase-step phase-step--active" data-phase="inhale">4s Inhale</span>
+                <span class="phase-sep">·</span>
+                <span class="mono-label phase-step" data-phase="hold">4s Hold</span>
+                <span class="phase-sep">·</span>
+                <span class="mono-label phase-step" data-phase="exhale">4s Exhale</span>
+              </div>
+
+              <div class="cycle-progress-row">
+                <span id="breath-cycle-text" class="mono-label">CYCLE 1 OF 4</span>
+                <span id="breath-elapsed-text" class="mono-label">00:00</span>
+              </div>
+
+              <div class="cycle-bars" id="breath-cycle-bars" aria-label="Cycle progress">
+                <div class="cycle-bar"><div class="cycle-bar-fill" data-cycle="1"></div></div>
+                <div class="cycle-bar"><div class="cycle-bar-fill" data-cycle="2"></div></div>
+                <div class="cycle-bar"><div class="cycle-bar-fill" data-cycle="3"></div></div>
+                <div class="cycle-bar"><div class="cycle-bar-fill" data-cycle="4"></div></div>
+              </div>
+            </div>
+
+            <div class="breathing-actions">
+              <button id="btn-end-session" class="btn btn-end-session btn-full" type="button">
+                End Session
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 5: WEEKLY INSIGHTS
+        ========================================================== -->
+        <section id="screen-insights" class="screen" aria-labelledby="insights-title" hidden>
+          <header class="screen-header">
+            <button id="btn-back-dashboard-insights" class="icon-btn" type="button" aria-label="Back to Dashboard">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <div class="header-center-title">
+              <span class="mono-label header-date">NOV 27 – DEC 3</span>
+              <h2 id="insights-title" class="page-heading page-heading--compact">Weekly Insights</h2>
+            </div>
+            <span class="header-spacer"></span>
+          </header>
+
+          <div class="screen-scroll screen-scroll--with-nav">
+            <!-- Three Summary Cards -->
+            <div class="summary-grid">
+              <article class="card summary-card">
+                <span class="mono-label summary-label">AVG SCORE</span>
+                <div class="summary-value">76</div>
+                <span class="summary-delta summary-delta--good">+4 vs last wk</span>
+              </article>
+              <article class="card summary-card">
+                <span class="mono-label summary-label">PEAK FOCUS</span>
+                <div class="summary-value">18.5h</div>
+                <span class="summary-delta summary-delta--good">9–11:30 AM</span>
+              </article>
+              <article class="card summary-card">
+                <span class="mono-label summary-label">DRIFT / LOAD</span>
+                <div class="summary-value">6</div>
+                <span class="summary-delta summary-delta--warn">Afternoon dips</span>
+              </article>
+            </div>
+
+            <!-- Cognitive Heatmap Card -->
+            <article class="card heatmap-card">
+              <div class="card-header-row">
+                <div>
+                  <span class="mono-label">COGNITIVE HEATMAP</span>
+                  <h3 class="card-title">7-Day State Distribution</h3>
+                </div>
+                <span class="mono-label hint-tap">TAP CELL</span>
+              </div>
+
+              <div class="heatmap-wrapper">
+                <div id="heatmap-grid" class="heatmap-grid" role="grid" aria-label="Weekly cognitive state heatmap">
+                  <!-- Rendered dynamically in app.js -->
+                </div>
+
+                <!-- Interactive Tooltip Popover -->
+                <div id="heatmap-tooltip" class="heatmap-tooltip" role="status" aria-live="polite">
+                  <div class="tooltip-header">
+                    <span id="tooltip-time" class="mono-label">WED · 2:00 PM</span>
+                    <span id="tooltip-badge" class="state-pill state-pill--drift">DRIFT · 68</span>
+                  </div>
+                  <p id="tooltip-detail" class="tooltip-detail">
+                    Tap or hover any block to inspect cognitive score and calendar context.
+                  </p>
+                </div>
+
+                <div class="heatmap-legend mono-label">
+                  <span><i class="legend-dot legend-dot--focus"></i> Focus</span>
+                  <span><i class="legend-dot legend-dot--drift"></i> Drift</span>
+                  <span><i class="legend-dot legend-dot--overload"></i> Overload</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- AI Narrative Insight -->
+            <article class="card narrative-card">
+              <div class="ai-badge-row">
+                <span class="ai-spark" aria-hidden="true">✦</span>
+                <span class="mono-label">AI NARRATIVE INSIGHT</span>
+              </div>
+              <p class="narrative-quote">
+                “Your cognitive clarity peaks reliably between <strong>9:00 and 11:30 AM</strong>, averaging a score of 86. On days with two or more afternoon meetings, drift accelerates by 2:30 PM—while a 4-minute breath reset cuts overload risk in half.”
+              </p>
+            </article>
+
+            <!-- Three Recommendations -->
+            <article class="card recommendations-card">
+              <div class="card-header-row">
+                <div>
+                  <span class="mono-label">NEXT WEEK PLAN</span>
+                  <h3 class="card-title">3 Tailored Recommendations</h3>
+                </div>
+                <span id="rec-applied-badge" class="mono-label applied-badge" hidden>APPLIED ✓</span>
+              </div>
+
+              <div class="rec-items">
+                <div class="rec-item">
+                  <div class="rec-num mono-label">01</div>
+                  <div class="rec-body">
+                    <div class="rec-title">Protect 9:00–11:30 AM Deep Work</div>
+                    <div class="rec-desc">Auto-mark morning peak blocks as busy on sample calendar.</div>
+                  </div>
+                </div>
+                <div class="rec-item">
+                  <div class="rec-num mono-label">02</div>
+                  <div class="rec-body">
+                    <div class="rec-title">Add 5-Min Pre-Sync Reset at 2:45 PM</div>
+                    <div class="rec-desc">Queue a gentle Box Breathing prompt before afternoon syncs.</div>
+                  </div>
+                </div>
+                <div class="rec-item">
+                  <div class="rec-num mono-label">03</div>
+                  <div class="rec-body">
+                    <div class="rec-title">Batch Async Messages After 4:30 PM</div>
+                    <div class="rec-desc">Reduce late-day context switching during lower readiness.</div>
+                  </div>
+                </div>
+              </div>
+
+              <button id="btn-apply-all" class="btn btn-primary btn-full" type="button">
+                Apply All Recommendations
+              </button>
+            </article>
+          </div>
+
+          <!-- Bottom Navigation -->
+          <nav class="bottom-nav" aria-label="Primary navigation">
+            <button id="nav-to-dash-from-insights" class="nav-tab" type="button" data-nav="dashboard">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12h4l3-7 4 14 3-7h4"></path>
+              </svg>
+              <span>Dashboard</span>
+            </button>
+            <button class="nav-tab nav-tab--active" type="button" data-nav="insights" aria-current="page">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>Insights</span>
+            </button>
+          </nav>
+        </section>
+
+        <!-- =========================================================
+             LOADING OVERLAY (for transitions & async simulation)
+        ========================================================== -->
+        <div id="loading-overlay" class="loading-overlay" hidden aria-live="polite">
+          <div class="loading-box">
+            <div class="spinner" aria-hidden="true"></div>
+            <p id="loading-message" class="loading-message">Calibrating baseline rhythm…</p>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             CONFIRMATION MODAL (Apply All Recommendations)
+        ========================================================== -->
+        <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+          <div class="modal-card">
+            <div class="modal-header">
+              <span class="mono-label">CONFIRM SCHEDULE PLAN</span>
+              <h3 id="modal-title" class="modal-heading">Apply all 3 recommendations?</h3>
+              <p class="modal-copy">
+                This will update your sample weekly rhythm preferences for next week:
+              </p>
+            </div>
+            <ul class="modal-list">
+              <li>Hold 9:00–11:30 AM for deep work</li>
+              <li>Schedule 2:45 PM Box Breathing buffer</li>
+              <li>Enable 4:30 PM async batching nudge</li>
+            </ul>
+            <div class="modal-actions">
+              <button id="btn-modal-cancel" class="btn btn-secondary" type="button">Cancel</button>
+              <button id="btn-modal-confirm" class="btn btn-primary" type="button">Confirm &amp; Apply</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
